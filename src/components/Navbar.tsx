@@ -90,16 +90,13 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`group relative rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200 ${
+                className={`rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200 ${
                   active
                     ? "bg-amber-500/12 font-semibold text-amber-600 dark:bg-amber-500/15 dark:text-amber-400"
                     : "text-muted-foreground hover:bg-amber-500/10 hover:text-amber-600 dark:hover:bg-amber-500/15 dark:hover:text-amber-400"
                 }`}
               >
-                <span>{link.label}</span>
-                <span
-                  className="absolute inset-x-3 -bottom-[13px] h-0.5 origin-center scale-x-0 rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 transition-transform duration-200 group-hover:scale-x-100"
-                />
+                {link.label}
               </Link>
             );
           })}
