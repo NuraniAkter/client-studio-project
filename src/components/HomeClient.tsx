@@ -22,7 +22,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import toast from "react-hot-toast";
-import { apiFetch } from "@/lib/api";
+import { API_BASE_URL, apiFetch } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import { STUDIO_CATEGORIES, type Studio } from "@/types/studio";
 import { HeroSlider } from "@/components/HeroSlider";
@@ -145,7 +145,8 @@ export function HomeClient() {
       .then((res) => {
         if (active) setFeatured(res.studios || []);
       })
-      .catch(() => {
+      .catch((err) => {
+        console.error("Failed to load featured studios:", err, API_BASE_URL);
         if (active) toast.error("Could not load featured studios.");
       })
       .finally(() => {

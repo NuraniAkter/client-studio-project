@@ -114,12 +114,31 @@ export function RegisterForm() {
     setError("");
     setGoogleLoading(true);
     try {
-      await signIn.social({
+      const { data, error: socialError } = await signIn.social({
         provider: "google",
         callbackURL: "/",
       });
-    } catch {
-      const msg = "Google sign-in failed. Please try again.";
+      if (socialError) {
+        const msg =
+          socialError.message || "Google sign-in failed. Please try again.";
+        setError(msg);
+        toast.error(msg);
+        setGoogleLoading(false);
+        return;
+      }
+      // Normally the Better Auth redirect plugin navigates away; if it
+      // didn't, navigate to the returned provider URL ourselves.
+      const url = data?.url;
+      if (url) {
+        window.location.href = url;
+      } else {
+        setGoogleLoading(false);
+      }
+    } catch (err) {
+      const msg =
+        err instanceof Error && err.message
+          ? err.message
+          : "Google sign-in failed. Please try again.";
       setError(msg);
       toast.error(msg);
       setGoogleLoading(false);

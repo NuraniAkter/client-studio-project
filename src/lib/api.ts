@@ -1,10 +1,22 @@
 import { authClient } from "@/lib/auth-client";
 
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+export const API_BASE_URL = (
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
+).replace(/\/+$/, "");
 
 export async function getJWTToken(): Promise<string | null> {
   try {
+    // Skip the token call when logged out, otherwise /api/auth/token logs a 401 on every public page.
+    const session = (
+      authClient as unknown as {
+        $store?: {
+          atoms?: {
+            session?: { get: () => { data?: { user?: unknown } | null } };
+          };
+        };
+      }
+    ).$store?.atoms?.session?.get();
+    if (!session?.data?.user) return null;
     const { data, error } = await authClient.token();
     if (error || !data?.token) return null;
     return data.token;

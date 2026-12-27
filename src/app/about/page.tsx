@@ -80,10 +80,15 @@ export default function AboutPage() {
             {/* Dual Visual Showcase */}
             <div className="relative lg:col-span-6">
               <div className="overflow-hidden rounded-3xl border border-border shadow-xl">
-                <img
-                  src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85"
-                  alt="Film crew on production studio stage"
-                  className="h-80 w-full object-cover sm:h-[400px]"
+                {/* Background image instead of <img>: React preloads <img> from the prefetched /about RSC payload, which logs an unused-preload warning on every other page. */}
+                <div
+                  role="img"
+                  aria-label="Film crew on production studio stage"
+                  className="h-80 w-full bg-cover bg-center sm:h-[400px]"
+                  style={{
+                    backgroundImage:
+                      "url(https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85)",
+                  }}
                 />
               </div>
               <div className="mt-4 grid grid-cols-4 gap-3 sm:mt-0 sm:absolute sm:-bottom-6 sm:right-6 sm:left-6 rounded-2xl border border-border bg-card/95 p-4 shadow-lg backdrop-blur-md">

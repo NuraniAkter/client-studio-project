@@ -98,9 +98,7 @@ export function Navbar() {
               >
                 <span>{link.label}</span>
                 <span
-                  className={`absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 transition-transform duration-200 origin-center ${
-                    active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                  }`}
+                  className="absolute inset-x-3 -bottom-[13px] h-0.5 origin-center scale-x-0 rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 transition-transform duration-200 group-hover:scale-x-100"
                 />
               </Link>
             );
