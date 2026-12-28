@@ -55,9 +55,6 @@ export function StudioForm({
   );
   const [location, setLocation] = useState(initialStudio?.location || "");
   const [imageUrl, setImageUrl] = useState(initialStudio?.imageUrl || "");
-  const [gallery, setGallery] = useState<string[]>(
-    initialStudio?.gallery || []
-  );
   const [amenities, setAmenities] = useState<string[]>(
     initialStudio?.amenities || ["High-Speed Wi-Fi", "Climate Control"]
   );
@@ -110,7 +107,6 @@ export function StudioForm({
         maxCapacity: Number(maxCapacity || 1),
         location: location.trim(),
         imageUrl: imageUrl.trim(),
-        gallery,
         amenities,
         overview: overview.trim(),
       };
@@ -250,12 +246,7 @@ export function StudioForm({
       </div>
 
       {/* Image Uploader */}
-      <ImageUploader
-        imageUrl={imageUrl}
-        onImageUrlChange={setImageUrl}
-        gallery={gallery}
-        onGalleryChange={setGallery}
-      />
+      <ImageUploader imageUrl={imageUrl} onImageUrlChange={setImageUrl} />
 
       {/* Amenities Checkboxes / Tags */}
       <div className="space-y-3">

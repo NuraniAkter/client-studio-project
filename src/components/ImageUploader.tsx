@@ -1,26 +1,15 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import {
-  UploadCloud,
-  Link2,
-  Loader2,
-  ExternalLink,
-  ImagePlus,
-  X,
-} from "lucide-react";
+import { UploadCloud, Link2, Loader2, ExternalLink } from "lucide-react";
 import toast from "react-hot-toast";
 import { apiFetch } from "@/lib/api";
-import { StudioImage } from "@/components/StudioImage";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
 
 interface ImageUploaderProps {
   imageUrl: string;
   onImageUrlChange: (url: string) => void;
-  gallery?: string[];
-  onGalleryChange?: (urls: string[]) => void;
 }
 
 function PreviewImage({ url }: { url: string }) {
@@ -65,11 +54,8 @@ function PreviewImage({ url }: { url: string }) {
 export function ImageUploader({
   imageUrl,
   onImageUrlChange,
-  gallery = [],
-  onGalleryChange,
 }: ImageUploaderProps) {
   const [uploading, setUploading] = useState(false);
-  const [extraUrl, setExtraUrl] = useState("");
   const [previewUrl, setPreviewUrl] = useState(imageUrl.trim());
 
   useEffect(() => {
@@ -116,9 +102,6 @@ export function ImageUploader({
       }
 
       onImageUrlChange(data.url);
-      if (onGalleryChange && !gallery.includes(data.url)) {
-        onGalleryChange([data.url, ...gallery]);
-      }
       toast.success(
         data.provider === "postimage"
           ? "Uploaded to PostImage!"
@@ -134,20 +117,6 @@ export function ImageUploader({
       setUploading(false);
       e.target.value = "";
     }
-  };
-
-  const handleAddGalleryUrl = () => {
-    if (!extraUrl.trim() || !onGalleryChange) return;
-    if (!gallery.includes(extraUrl.trim())) {
-      onGalleryChange([...gallery, extraUrl.trim()]);
-      toast.success("Added image to studio gallery.");
-    }
-    setExtraUrl("");
-  };
-
-  const handleRemoveGallery = (url: string) => {
-    if (!onGalleryChange) return;
-    onGalleryChange(gallery.filter((item) => item !== url));
   };
 
   return (
@@ -222,58 +191,6 @@ export function ImageUploader({
       {previewUrl && (
         <div className="overflow-hidden rounded-xl border border-border bg-background">
           <PreviewImage key={previewUrl} url={previewUrl} />
-        </div>
-      )}
-
-      {/* Optional Additional Gallery Photos */}
-      {onGalleryChange && (
-        <div className="space-y-2 border-t border-border pt-3">
-          <Label className="text-xs font-medium">
-            Additional Gallery Images (Optional, for carousel)
-          </Label>
-          <div className="flex gap-2">
-            <Input
-              type="url"
-              placeholder="Paste another PostImage URL..."
-              value={extraUrl}
-              onChange={(e) => setExtraUrl(e.target.value)}
-              className="h-9"
-            />
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={handleAddGalleryUrl}
-              className="h-9 gap-1"
-            >
-              <ImagePlus className="size-3.5" />
-              Add
-            </Button>
-          </div>
-          {gallery.length > 0 && (
-            <div className="flex flex-wrap gap-2 pt-1">
-              {gallery.map((url) => (
-                <div
-                  key={url}
-                  className="group relative h-16 w-24 overflow-hidden rounded-lg border border-border"
-                >
-                  <StudioImage
-                    src={url}
-                    alt="Gallery thumbnail"
-                    className="h-full w-full object-cover"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveGallery(url)}
-                    aria-label="Remove gallery photo"
-                    className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-full bg-black/70 text-white opacity-0 transition-opacity group-hover:opacity-100"
-                  >
-                    <X className="size-3" />
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
       )}
     </div>
