@@ -21,13 +21,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-function canLoadImage(url: string) {
+function isHttpUrl(url: string) {
   try {
     const parsed = new URL(url);
-    if (!/^https?:$/.test(parsed.protocol)) return Promise.resolve(false);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
   } catch {
-    return Promise.resolve(false);
+    return false;
   }
+}
+
+function canLoadImage(url: string) {
   return new Promise<boolean>((resolve) => {
     const img = new Image();
     img.onload = () => resolve(true);
@@ -96,6 +99,13 @@ export function RegisterForm() {
     }
 
     const photo = photoUrl.trim();
+    if (photo && !isHttpUrl(photo)) {
+      const msg =
+        "Photo URL must be a direct http(s) image link, e.g. https://i.postimg.cc/.../avatar.jpg — or leave it blank.";
+      setError(msg);
+      toast.error(msg);
+      return;
+    }
     if (photo && !(await canLoadImage(photo))) {
       const msg =
         "Photo URL could not be loaded. Use a valid direct image link or leave it blank.";
@@ -239,6 +249,10 @@ export function RegisterForm() {
                 className="h-10 pl-9"
               />
             </div>
+            <p className="text-xs text-muted-foreground">
+              Optional — paste a direct image link (https://...jpg/.png/.webp)
+              from PostImage, or leave it blank.
+            </p>
           </div>
 
           <div className="space-y-1.5">
