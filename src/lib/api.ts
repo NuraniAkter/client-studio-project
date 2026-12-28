@@ -25,12 +25,21 @@ export async function getJWTToken(): Promise<string | null> {
   }
 }
 
+type ApiFetchOptions = RequestInit & { auth?: boolean };
+
 export async function apiFetch<T>(
   path: string,
-  options: RequestInit = {}
+  { auth = true, ...options }: ApiFetchOptions = {}
 ): Promise<T> {
   const url = path.startsWith("http") ? path : `${API_BASE_URL}${path}`;
-  const token = await getJWTToken();
+  const token = auth ? await getJWTToken() : null;
+  if (auth && !token) {
+    const error = new Error(
+      "Your session has expired. Please log in again."
+    ) as Error & { status?: number };
+    error.status = 401;
+    throw error;
+  }
   const headers = new Headers(options.headers);
   if (!headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");

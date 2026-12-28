@@ -141,7 +141,7 @@ export function HomeClient() {
 
   useEffect(() => {
     let active = true;
-    apiFetch<{ studios: Studio[] }>("/api/studios/featured")
+    apiFetch<{ studios: Studio[] }>("/api/studios/featured", { auth: false })
       .then((res) => {
         if (active) setFeatured(res.studios || []);
       })

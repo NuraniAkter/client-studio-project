@@ -61,7 +61,9 @@ export function StudiosExplorer() {
     }
     if (sort) params.set("sort", sort);
 
-    apiFetch<{ studios: Studio[] }>(`/api/studios?${params.toString()}`)
+    apiFetch<{ studios: Studio[] }>(`/api/studios?${params.toString()}`, {
+      auth: false,
+    })
       .then((res) => {
         if (active) setStudios(res.studios || []);
       })

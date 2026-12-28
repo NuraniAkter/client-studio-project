@@ -20,7 +20,7 @@ function EditStudioContent() {
 
   useEffect(() => {
     if (!id) return;
-    apiFetch<{ studio: Studio }>(`/api/studios/${id}`)
+    apiFetch<{ studio: Studio }>(`/api/studios/${id}`, { auth: false })
       .then((res) => setStudio(res.studio))
       .catch(() => {
         toast.error("Could not load studio for editing.");

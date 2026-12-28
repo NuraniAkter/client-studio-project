@@ -88,7 +88,7 @@ export function StudioDetailsClient({ id }: { id: string }) {
 
   useEffect(() => {
     let active = true;
-    apiFetch<{ studio: Studio }>(`/api/studios/${id}`)
+    apiFetch<{ studio: Studio }>(`/api/studios/${id}`, { auth: false })
       .then((res) => {
         if (active) setStudio(res.studio);
       })
@@ -125,7 +125,8 @@ export function StudioDetailsClient({ id }: { id: string }) {
   useEffect(() => {
     if (!bookingOpen || !id || !date) return;
     apiFetch<{ bookedSlots: ConfirmedSlot[] }>(
-      `/api/bookings/availability/${id}?date=${encodeURIComponent(date)}`
+      `/api/bookings/availability/${id}?date=${encodeURIComponent(date)}`,
+      { auth: false }
     )
       .then((res) => setConfirmedSlots(res.bookedSlots || []))
       .catch(() => setConfirmedSlots([]));

@@ -17,7 +17,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import toast from "react-hot-toast";
-import { useSession, signOut } from "@/lib/auth-client";
+import { useSession, signOut, clearLocalSession } from "@/lib/auth-client";
 import { useTheme } from "@/components/ThemeProvider";
 import { StudioSpaceLogo } from "@/components/StudioSpaceLogo";
 import { Button } from "@/components/ui/button";
@@ -59,6 +59,7 @@ export function Navbar() {
     setMobileOpen(false);
     try {
       await signOut();
+      clearLocalSession();
       toast.success("Signed out of StudioSpace.");
       router.push("/");
       router.refresh();
