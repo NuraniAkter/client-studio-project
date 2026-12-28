@@ -19,11 +19,6 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
-import "swiper/css/effect-fade";
-
 const HERO_SLIDES = [
   {
     id: "01",

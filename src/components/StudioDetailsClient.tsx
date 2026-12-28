@@ -39,10 +39,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-
 interface ConfirmedSlot {
   _id: string;
   date: string;
