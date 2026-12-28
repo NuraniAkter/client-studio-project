@@ -16,6 +16,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
+function canLoadImage(url: string) {
+  return new Promise<boolean>((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(true);
+    img.onerror = () => resolve(false);
+    img.src = url;
+  });
+}
+
 interface StudioFormProps {
   mode: "create" | "edit";
   userName: string;
@@ -81,6 +90,13 @@ export function StudioForm({
 
     if (Number(hourlyRate) <= 0) {
       toast.error("Hourly rate must be greater than $0.");
+      return;
+    }
+
+    if (!(await canLoadImage(imageUrl.trim()))) {
+      toast.error(
+        "Cover image couldn't be loaded. Paste a direct image link or upload a file."
+      );
       return;
     }
 

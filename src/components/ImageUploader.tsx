@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   UploadCloud,
   Link2,
@@ -23,6 +23,45 @@ interface ImageUploaderProps {
   onGalleryChange?: (urls: string[]) => void;
 }
 
+function PreviewImage({ url }: { url: string }) {
+  const [status, setStatus] = useState<"loading" | "loaded" | "error">(
+    "loading"
+  );
+
+  if (status === "error") {
+    return (
+      <div className="flex h-48 w-full flex-col items-center justify-center gap-1.5 px-6 text-center">
+        <p className="text-sm font-medium text-destructive">
+          Couldn&apos;t load this image URL.
+        </p>
+        <p className="text-xs text-muted-foreground">
+          Use a direct image link (e.g. https://i.postimg.cc/.../photo.jpg) or
+          upload a file above.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      {status === "loading" && (
+        <div className="flex h-48 w-full items-center justify-center gap-2 text-sm text-muted-foreground">
+          <Loader2 className="size-5 animate-spin text-amber-500" />
+          Loading image preview...
+        </div>
+      )}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={url}
+        alt="Studio preview"
+        onLoad={() => setStatus("loaded")}
+        onError={() => setStatus("error")}
+        className={status === "loaded" ? "h-48 w-full object-cover" : "hidden"}
+      />
+    </>
+  );
+}
+
 export function ImageUploader({
   imageUrl,
   onImageUrlChange,
@@ -31,6 +70,12 @@ export function ImageUploader({
 }: ImageUploaderProps) {
   const [uploading, setUploading] = useState(false);
   const [extraUrl, setExtraUrl] = useState("");
+  const [previewUrl, setPreviewUrl] = useState(imageUrl.trim());
+
+  useEffect(() => {
+    const timer = setTimeout(() => setPreviewUrl(imageUrl.trim()), 300);
+    return () => clearTimeout(timer);
+  }, [imageUrl]);
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -174,13 +219,9 @@ export function ImageUploader({
       </div>
 
       {/* Live Preview */}
-      {imageUrl && (
+      {previewUrl && (
         <div className="overflow-hidden rounded-xl border border-border bg-background">
-          <StudioImage
-            src={imageUrl}
-            alt="Studio preview"
-            className="h-48 w-full object-cover"
-          />
+          <PreviewImage key={previewUrl} url={previewUrl} />
         </div>
       )}
 
