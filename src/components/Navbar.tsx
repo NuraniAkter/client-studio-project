@@ -36,9 +36,11 @@ export function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [failedAvatar, setFailedAvatar] = useState<string | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const user = session?.user;
+  const showAvatar = Boolean(user?.image && failedAvatar !== user.image);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -131,10 +133,11 @@ export function Navbar() {
                 onClick={() => setMenuOpen((prev) => !prev)}
                 className="flex items-center gap-2 rounded-full border border-border bg-card py-1 pl-1 pr-3 text-sm font-medium shadow-xs transition-colors hover:bg-muted"
               >
-                {user.image ? (
+                {showAvatar ? (
                   <img
-                    src={user.image}
+                    src={user.image as string}
                     alt={user.name || "User"}
+                    onError={() => setFailedAvatar(user.image || null)}
                     className="size-7 rounded-full object-cover"
                   />
                 ) : (
@@ -266,10 +269,11 @@ export function Navbar() {
             {user ? (
               <div className="space-y-1">
                 <div className="mb-2 flex items-center gap-2.5 px-3">
-                  {user.image ? (
+                  {showAvatar ? (
                     <img
-                      src={user.image}
+                      src={user.image as string}
                       alt={user.name || "User"}
+                      onError={() => setFailedAvatar(user.image || null)}
                       className="size-8 rounded-full object-cover"
                     />
                   ) : (

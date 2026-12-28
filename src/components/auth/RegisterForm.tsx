@@ -21,6 +21,21 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+function canLoadImage(url: string) {
+  try {
+    const parsed = new URL(url);
+    if (!/^https?:$/.test(parsed.protocol)) return Promise.resolve(false);
+  } catch {
+    return Promise.resolve(false);
+  }
+  return new Promise<boolean>((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(true);
+    img.onerror = () => resolve(false);
+    img.src = url;
+  });
+}
+
 function GoogleIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
@@ -80,13 +95,22 @@ export function RegisterForm() {
       return;
     }
 
+    const photo = photoUrl.trim();
+    if (photo && !(await canLoadImage(photo))) {
+      const msg =
+        "Photo URL could not be loaded. Use a valid direct image link or leave it blank.";
+      setError(msg);
+      toast.error(msg);
+      return;
+    }
+
     setLoading(true);
     try {
       const result = await signUp.email({
         name: name.trim(),
         email: email.trim(),
         password,
-        image: photoUrl.trim() || undefined,
+        image: photo || undefined,
       });
 
       if (result.error) {
